@@ -1,0 +1,70 @@
+{% extends 'base.html' %}
+{% block title %}User Dashboard{% endblock %}
+
+{% block content %}
+
+<h3 class="mb-3">Welcome, {{ request.user.username }}</h3>
+
+<div class="card p-3 mb-3">
+    <strong>Your Groups:</strong>
+    {% for g in user_groups %}
+        <span class="badge bg-primary">{{ g.name }}</span>
+    {% empty %}
+        <span class="text-muted">None</span>
+    {% endfor %}
+</div>
+
+<div class="mb-3">
+    <a href="/loans/request-loan/" class="btn btn-primary me-2">Request Loan</a>
+    <a href="/funds/contribute/" class="btn btn-success">Contribute Fund</a>
+</div>
+
+<div class="card shadow p-3">
+<table class="table table-hover">
+<tr>
+<th>Amount</th>
+<th>Status</th>
+<th>EMI</th>
+</tr>
+
+{% for loan in loans %}
+<tr>
+<td>₹{{ loan.amount }}</td>
+<td>
+    {{ loan.status }}
+
+    {% if loan.status == 'REJECTED' %}
+        <div class="text-danger small mt-1">
+            Reason: {{ loan.reject_reason }}
+        </div>
+    {% endif %}
+</td>
+
+<td>₹{{ loan.emi }}</td>
+</tr>
+{% endfor %}
+</table>
+</div>
+
+
+<div class="card shadow p-3 mt-4">
+    <h1>Funds Contributed</h1>
+<table class="table table-hover">
+<tr>
+<th>Amount</th>
+<th>Date</th>
+</tr>
+
+{% for fund in funds_contributed %}
+<tr>
+<td>₹{{ fund.amount }}</td>
+<td>{{ fund.contributed_at }}</td>
+</tr>
+{% endfor %}
+</table>
+</div>
+
+
+
+
+{% endblock %}

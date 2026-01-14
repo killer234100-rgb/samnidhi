@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Admin Analytics | Sam Nidhi</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <!-- Bootstrap -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <style>
+        body {
+            background: #f4f6f9;
+        }
+
+        .navbar {
+            background: linear-gradient(90deg, #0d6efd, #6610f2);
+        }
+
+        .card {
+            border-radius: 15px;
+        }
+
+        .chart-card {
+            padding: 20px;
+            height: 100%;
+        }
+    </style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar navbar-dark px-4">
+    <span class="navbar-brand fw-bold">Sam Nidhi – Admin Analytics</span>
+    <a href="/loans/admin-dashboard/" class="btn btn-outline-light btn-sm">
+        Back to Dashboard
+    </a>
+</nav>
+
+<div class="container my-4">
+
+    <!-- HEADER -->
+    <div class="row mb-4">
+        <div class="col text-center">
+            <h3 class="fw-bold">Loan Analytics Overview</h3>
+            <p class="text-muted">
+                Real-time insights based on system loan data
+            </p>
+        </div>
+    </div>
+
+    <!-- SUMMARY CARDS -->
+    <div class="row mb-4 text-center">
+        <div class="col-md-4 mb-3">
+            <div class="card shadow-sm p-3">
+                <h6>Total Loan Requests</h6>
+                <h3 class="fw-bold">{{ total_loans }}</h3>
+            </div>
+        </div>
+        <div class="col-md-4 mb-3">
+            <div class="card shadow-sm p-3">
+                <h6>Approved Loans</h6>
+                <h3 class="fw-bold text-success">{{ approved_loans }}</h3>
+            </div>
+        </div>
+        <div class="col-md-4 mb-3">
+            <div class="card shadow-sm p-3">
+                <h6>Rejected Loans</h6>
+                <h3 class="fw-bold text-danger">{{ rejected_loans }}</h3>
+            </div>
+        </div>
+    </div>
+
+    <!-- CHARTS -->
+    <div class="row">
+
+        <!-- PIE CHART -->
+        <div class="col-md-6 mb-4">
+            <div class="card shadow-sm chart-card">
+                <h5 class="text-center mb-3">Loan Status Distribution</h5>
+                <canvas id="statusChart"></canvas>
+            </div>
+        </div>
+
+        <!-- BAR CHART -->
+        <div class="col-md-6 mb-4">
+            <div class="card shadow-sm chart-card">
+                <h5 class="text-center mb-3">Loans by Status</h5>
+                <canvas id="barChart"></canvas>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+<!-- PASS DJANGO DATA SAFELY -->
+{{ status_data|json_script:"status-data" }}
+
+<!-- CHART SCRIPT -->
+<script>
+    const rawData = JSON.parse(
+        document.getElementById('status-data').textContent
+    );
+
+    const labels = rawData.map(item => item.status);
+    const values = rawData.map(item => item.count);
+
+    // PIE CHART
+    new Chart(document.getElementById('statusChart'), {
+        type: 'pie',
+        data: {
+            labels: labels,
+            datasets: [{
+                data: values,
+                backgroundColor: ['#ffc107', '#20c997', '#dc3545']
+            }]
+        },
+        options: {
+            plugins: {
+                legend: {
+                    position: 'bottom'
+                }
+            }
+        }
+    });
+
+    // BAR CHART
+    new Chart(document.getElementById('barChart'), {
+        type: 'bar',
+        data: {
+            labels: labels,
+            datasets: [{
+                label: 'Number of Loans',
+                data: values,
+                backgroundColor: '#0d6efd'
+            }]
+        },
+        options: {
+            scales: {
+                y: {
+                    beginAtZero: true
+                }
+            }
+        }
+    });
+</script>
+
+</body>
+</html>

@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Request Loan | Sam Nidhi</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <!-- Bootstrap -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <style>
+        body {
+            background-color: #f4f6f9;
+        }
+
+        .navbar {
+            background: linear-gradient(90deg, #0d6efd, #6610f2);
+        }
+
+        .card {
+            border-radius: 18px;
+        }
+
+        .emi-box {
+            background: #eef4ff;
+            border-radius: 12px;
+            padding: 12px;
+            text-align: center;
+        }
+    </style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar navbar-dark px-4">
+    <span class="navbar-brand fw-bold">Sam Nidhi – Request Loan</span>
+    <a href="{% url 'user_dashboard' %}" class="btn btn-outline-light btn-sm">
+        Back to Dashboard
+    </a>
+</nav>
+
+<div class="container my-5">
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+
+            <div class="card shadow-sm p-4">
+                <h4 class="text-center mb-3 fw-bold">Loan Application Form</h4>
+                <p class="text-muted text-center">
+                    Fill in the details to request a micro-loan
+                </p>
+
+                <form method="post">
+                    {% csrf_token %}
+
+                    <!-- AMOUNT -->
+                    <div class="mb-3">
+                        <label class="form-label">Loan Amount (₹)</label>
+                        <input
+                            type="number"
+                            name="amount"
+                            class="form-control"
+                            placeholder="e.g. 5000"
+                            required
+                        >
+                    </div>
+
+                    <!-- PURPOSE -->
+                    <div class="mb-3">
+                        <label class="form-label">Purpose</label>
+                        <textarea
+                            name="purpose"
+                            class="form-control"
+                            rows="3"
+                            placeholder="Reason for loan"
+                            required
+                        ></textarea>
+                    </div>
+
+                    <!-- INTEREST -->
+                    <div class="mb-3">
+                        <label class="form-label">Interest Rate (%)</label>
+                        <input
+                            type="number"
+                            step="0.1"
+                            name="interest_rate"
+                            class="form-control"
+                            placeholder="e.g. 12"
+                            required
+                        >
+                    </div>
+
+                    <!-- DURATION -->
+                    <div class="mb-3">
+                        <label class="form-label">Duration (Months)</label>
+                        <input
+                            type="number"
+                            name="duration_months"
+                            class="form-control"
+                            placeholder="e.g. 12"
+                            required
+                        >
+                    </div>
+
+                    <!-- EMI PREVIEW -->
+                    <div class="emi-box mb-3">
+                        <strong>Estimated EMI:</strong>
+                        <div id="emiValue">—</div>
+                    </div>
+
+                    {% if error %}
+                        <div class="alert alert-danger text-center">
+                            {{ error }}
+                        </div>
+                    {% endif %}
+
+                    <button class="btn btn-primary w-100">
+                        Submit Loan Request
+                    </button>
+                </form>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+<!-- EMI CALCULATOR SCRIPT -->
+<script>
+    const amountInput = document.querySelector('[name="amount"]');
+    const rateInput = document.querySelector('[name="interest_rate"]');
+    const durationInput = document.querySelector('[name="duration_months"]');
+    const emiValue = document.getElementById('emiValue');
+
+    function calculateEMI() {
+        const P = parseFloat(amountInput.value);
+        const R = parseFloat(rateInput.value) / (12 * 100);
+        const N = parseInt(durationInput.value);
+
+        if (P && R && N) {
+            const emi = (P * R * Math.pow(1 + R, N)) / (Math.pow(1 + R, N) - 1);
+            emiValue.innerText = '₹ ' + emi.toFixed(2);
+        } else {
+            emiValue.innerText = '—';
+        }
+    }
+
+    amountInput.addEventListener('input', calculateEMI);
+    rateInput.addEventListener('input', calculateEMI);
+    durationInput.addEventListener('input', calculateEMI);
+</script>
+
+</body>
+</html>

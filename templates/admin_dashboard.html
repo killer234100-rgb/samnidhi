@@ -1,0 +1,38 @@
+{% extends 'base.html' %}
+{% block title %}Admin Dashboard{% endblock %}
+
+{% block content %}
+
+<h3 class="mb-3">Admin Panel</h3>
+
+<div class="mb-3">
+    <a href="{% url 'manage_groups' %}" class="btn btn-secondary me-2">Manage Groups</a>
+    <a href="{% url 'admin_analytics' %}" class="btn btn-info">Analytics</a>
+</div>
+
+<div class="card shadow p-3">
+<table class="table table-hover">
+<tr>
+<th>User</th>
+<th>Amount</th>
+<th>Status</th>
+<th>Action</th>
+</tr>
+
+{% for loan in loans %}
+<tr>
+<td>{{ loan.user.username }}</td>
+<td>₹{{ loan.amount }}</td>
+<td>{{ loan.status }}</td>
+<td>
+{% if loan.status == 'PENDING' %}
+<a href="{% url 'approve_loan' loan.id %}" class="btn btn-success btn-sm">Approve</a>
+<a href="{% url 'reject_loan' loan.id %}" class="btn btn-danger btn-sm">Reject</a>
+{% endif %}
+</td>
+</tr>
+{% endfor %}
+</table>
+</div>
+
+{% endblock %}

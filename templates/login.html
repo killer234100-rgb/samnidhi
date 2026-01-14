@@ -1,0 +1,23 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block title %}Login{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+<div class="col-md-4">
+
+<div class="card p-4 shadow text-center">
+    <img src="{% static 'img/logo.png' %}" height="90" class="mb-3">
+    <h4>User Login</h4>
+
+    <form method="post">
+        {% csrf_token %}
+        <input class="form-control mb-3" name="username" placeholder="Username" required>
+        <input class="form-control mb-3" type="password" name="password" placeholder="Password" required>
+        <button class="btn btn-primary w-100">Login</button>
+    </form>
+</div>
+
+</div>
+</div>
+{% endblock %}

@@ -1,0 +1,79 @@
+:root {
+  --primary: #2563eb;
+  --secondary: #4f46e5;
+  --success: #22c55e;
+  --danger: #ef4444;
+  --bg: #f4f7fb;
+  --dark: #0f172a;
+}
+
+body {
+  font-family: 'Segoe UI', system-ui, sans-serif;
+  background: var(--bg);
+  color: #111827;
+}
+
+/* NAVBAR */
+.navbar {
+  background: linear-gradient(90deg, var(--primary), var(--secondary));
+  box-shadow: 0 4px 10px rgba(0,0,0,0.08);
+}
+
+.logo {
+  height: 44px;
+}
+
+/* HERO */
+.hero-logo {
+  height: 160px;
+  animation: float 3s ease-in-out infinite;
+}
+
+.hero-title {
+  font-weight: 800;
+  letter-spacing: -1px;
+}
+
+/* CARDS */
+.card {
+  border-radius: 18px;
+  border: none;
+  animation: fadeUp 0.7s ease;
+  transition: transform .3s ease, box-shadow .3s ease;
+}
+
+.card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 10px 20px rgba(0,0,0,.08);
+}
+
+/* BUTTONS */
+.btn-primary {
+  background: var(--primary);
+  border: none;
+}
+
+.btn-success { background: var(--success); border: none; }
+.btn-danger { background: var(--danger); border: none; }
+
+/* BADGES */
+.badge {
+  padding: 6px 12px;
+  border-radius: 999px;
+}
+
+/* INPUTS */
+input, textarea {
+  border-radius: 12px !important;
+}
+
+/* ANIMATIONS */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(30px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes float {
+  0%,100% { transform: translateY(0); }
+  50% { transform: translateY(-12px); }
+}

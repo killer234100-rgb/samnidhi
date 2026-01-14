@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Reject Loan | Sam Nidhi</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <!-- Bootstrap -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <style>
+        body {
+            background-color: #f4f6f9;
+        }
+
+        .navbar {
+            background: linear-gradient(90deg, #dc3545, #b02a37);
+        }
+
+        .card {
+            border-radius: 18px;
+        }
+
+        .warning-box {
+            background: #ffe5e5;
+            border-left: 5px solid #dc3545;
+            padding: 12px;
+            border-radius: 8px;
+        }
+    </style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar navbar-dark px-4">
+    <span class="navbar-brand fw-bold">Sam Nidhi – Reject Loan</span>
+    <a href="{% url 'admin_dashboard' %}" class="btn btn-outline-light btn-sm">
+        Back to Dashboard
+    </a>
+</nav>
+
+<div class="container my-5">
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+
+            <div class="card shadow-sm p-4">
+                <h4 class="text-center fw-bold text-danger mb-3">
+                    Reject Loan Request
+                </h4>
+
+                <!-- LOAN SUMMARY -->
+                <div class="warning-box mb-3">
+                    <strong>Loan Details</strong>
+                    <ul class="mb-0">
+                        <li><strong>User:</strong> {{ loan.user.username }}</li>
+                        <li><strong>Amount:</strong> ₹{{ loan.amount }}</li>
+                        <li><strong>Purpose:</strong> {{ loan.purpose }}</li>
+                        <li><strong>Duration:</strong> {{ loan.duration_months }} months</li>
+                        <li><strong>Interest:</strong> {{ loan.interest_rate }}%</li>
+                    </ul>
+                </div>
+
+                <p class="text-muted text-center">
+                    Please provide a clear reason for rejecting this loan request.
+                    This reason will be visible to the user.
+                </p>
+
+                <!-- REJECTION FORM -->
+                <form method="post">
+                    {% csrf_token %}
+
+                    <div class="mb-3">
+                        <label class="form-label">Rejection Reason</label>
+                        <textarea
+                            name="reason"
+                            class="form-control"
+                            rows="4"
+                            placeholder="e.g. Insufficient repayment capacity"
+                            required
+                        ></textarea>
+                    </div>
+
+                    <div class="d-flex justify-content-between">
+                        <a href="{% url 'admin_dashboard' %}" class="btn btn-secondary">
+                            Cancel
+                        </a>
+                        <button class="btn btn-danger">
+                            Confirm Rejection
+                        </button>
+                    </div>
+                </form>
+
+            </div>
+
+        </div>
+    </div>
+</div>
+
+</body>
+</html>
